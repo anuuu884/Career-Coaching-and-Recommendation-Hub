@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Register</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      background: linear-gradient(rgba(46, 58, 89, 0.8), rgba(46, 58, 89, 0.8)),
+                        url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBmMLWjsllPoIMQIPrx-yIhsx-rLtBXcNtFQ&s') no-repeat center/cover;
+            color: rgb(255, 255, 255);
+    }
+
+    form {
+      max-width: 400px;
+      margin: auto;
+    }
+
+    input[type="text"], input[type="email"], input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      box-sizing: border-box;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #333;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Register</h2>
+  <form id="registerForm">
+    <input type="email" id="email" placeholder="Email" required />
+    <input type="text" id="username" placeholder="Create Username" required />
+    <input type="password" id="password" placeholder="Create Password" required />
+    <button type="submit">Register</button>
+  </form>
+
+  <script>
+    const form = document.getElementById("registerForm");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      
+      const email = document.getElementById("email").value;
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+
+      // Save user data to localStorage
+      const user = { email, username, password };
+      localStorage.setItem(username, JSON.stringify(user));
+
+      alert("Registered successfully!");
+      window.location.href = "login.html";
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Skills & Interests</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      background-color: #f9f9f9;
+      background: linear-gradient(rgba(46, 58, 89, 0.8), rgba(46, 58, 89, 0.8)),
+                        url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZxe9g1iyHvA8qVFY_wz2Lp1nA5IqG8dJjFw&s') no-repeat center/cover;
+            color: rgb(255, 255, 255);
+            
+     }
+    form {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    label, textarea {
+      display: block;
+      margin: 12px 0;
+    }
+    textarea {
+      width: 100%;
+      height: 80px;
+    }
+    button {
+      padding: 10px 20px;
+      background-color: #333;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    button:hover {
+      background-color: #555;
+    }
+    #result {
+      margin-top: 30px;
+      padding: 20px;
+      border: 1px solid #ccc;
+      background-color: #0a0a0a;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h2 style="text-align:center;">Enter Your Skills and Interests</h2>
+  
+  <form action="/predict" method="POST">
+    <label for="skills">Skills (comma separated):</label>
+    <textarea name="skills" id="skills" placeholder="e.g. programming, problem-solving" required></textarea>
+
+    <label for="interests">Interests (comma separated):</label>
+    <textarea name="interests" id="interests" placeholder="e.g. technology, design" required></textarea>
+
+    <button type="submit">Find My Career</button>
+  </form>
+
+  {% if prediction %}
+  <div id="result">
+    <h3>Recommended Career:</h3>
+    <p><b>{{ prediction }}</b></p>
+  </div>
+  {% endif %}
+</body>
+</html>
+
